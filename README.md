@@ -180,7 +180,7 @@ The **EAI Agent Gateway** is a high-performance Go microservice that provides a 
 
 #### 💾 Storage & Caching
 - **Redis**: Task results, thread cache, status tracking with TTL management
-- **Temporary Files**: Secure file handling with automatic cleanup
+- **Temporary Files**: Audio downloaded to `TRANSCRIBE_TEMP_DIR` for transcription and removed afterwards
 - **Thread Storage**: Simple phone-number-based thread identification
 
 ---
@@ -210,7 +210,7 @@ The **EAI Agent Gateway** is a high-performance Go microservice that provides a 
 - **Input Validation**: Comprehensive request validation with malicious pattern detection
 - **Credential Management**: Automatic credential sanitization in logs and secure token handling
 - **Network Security**: CORS policies, security headers, TLS termination, and IP whitelisting
-- **File Security**: Secure temporary file handling with automatic cleanup and virus scanning
+- **File Security**: Downloaded audio is size-limited, kept in `TRANSCRIBE_TEMP_DIR` and removed after transcription
 
 ### 📈 Performance
 - **High Throughput**: 1000+ requests/second with horizontal scaling
@@ -352,7 +352,6 @@ app-eai-agent-gateway/
 │   │   ├── rate_limiter_service.go  # Rate limiting logic
 │   │   ├── redis_service.go         # Redis operations
 │   │   ├── structured_logger.go     # Logging service
-│   │   ├── temp_file_manager.go     # File handling
 │   │   ├── transcribe_service.go    # Audio transcription
 │   │   ├── worker_manager_service.go # Worker lifecycle
 │   │   └── worker_metrics_service.go # Worker metrics
@@ -2035,7 +2034,7 @@ go tool trace trace.out
 │  │ • Auto Sanitize │  │ • Secure Dirs   │  │ • TLS in Transit│                │
 │  │ • Vault Integ   │  │ • Auto Cleanup  │  │ • Encrypt at Rest│               │
 │  │ • Rotation      │  │ • Access Control│  │ • Key Management│                │
-│  │ • Audit Logs    │  │ • Virus Scan    │  │                 │                │
+│  │ • Audit Logs    │  │                 │  │                 │                │
 │  └─────────────────┘  └─────────────────┘  └─────────────────┘                │
 └─────────────────────────────────────────────────────────────────────────────────┘
                                        │ Secure Communication
